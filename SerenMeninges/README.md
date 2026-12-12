@@ -82,7 +82,7 @@ deliberately *not* middleware.
 **The status is always explicit** — one of four values, never a bare `None`:
 
 | status | meaning |
-|---|---|
+| --- | --- |
 | `ok` | we asked and got an answer; read `latest` and `update_available` |
 | `disabled` | the operator switched it off |
 | `unavailable` | the checker's deps are missing (a broken install), or the service never built one |
