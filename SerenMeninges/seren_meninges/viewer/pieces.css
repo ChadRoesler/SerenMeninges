@@ -1,0 +1,243 @@
+/* ====================================================================
+   seren_meninges viewer - THE PIECES (30 Dec 2026)
+
+   The things every viewer drew for itself, drawn once. On 29 Dec the
+   fourteen stylesheets were laid side by side: chips in thirteen of them
+   under six names, tables in nine and no two alike, twenty-four boxes that
+   scroll, six dialogs. Chad ruled on each over two days and these are the
+   rulings. The Kitchen keeps its own look and uses none of it: "theres not
+   enough whimsy in the world".
+
+   EVERY NAME STARTS WITH ui- (a piece) OR m- (a meaning), AND NOTHING ELSE
+   IS TOUCHED. A viewer's own .badge, .hint, .field or .banner goes on
+   meaning what it meant; a viewer moves to a piece by changing its markup
+   and deleting its own rule, one family at a time. tests/test_pieces.py
+   holds this file to that.
+
+   MEANINGS. A colour says the same thing wherever it is: put m-ok, m-warn,
+   m-bad, m-info, m-hot or m-idle on a piece (or on anything around it) and
+   the piece takes that colour. No meaning is the quiet default.
+
+     ui-pill      what a thing IS: a state or a kind. Mono, outlined. .head is the bigger one.
+     ui-lamp      a dot or an LED. Takes its colour from where it sits. .live pulses, .off is hollow.
+     ui-badge     what was DECIDED about a thing: a verdict. Square, capitals (the Hippocampus's).
+     ui-hint      the explanation, written under the thing. There are no hover tips.
+     ui-banner    something is so, and stays said.        ui-flash   something just happened.
+     ui-steps     each step of a job, by name.            ui-bar     how far along the whole is.
+     ui-skel / ui-spin / ui-empty    something is always drawn while a thing loads; an empty place says so.
+     ui-log       a log: the last lines, the rest a press away, copy all, save.  (uiLog() in the shell)
+     ui-modal     one dialog, and token / log / image / confirm made from it.   (uiModal(), uiConfirm()...)
+     ui-split     a list beside its detail.               ui-scroll  a thing that scrolls by itself (.fit: to the window).
+     ui-well      a list in a frame: a head that counts, rows, Show more pinned under them.
+     ui-row       a one-line row; with .folds it opens the ui-row-body under it.
+     ui-table     the table. Coverings on a row: edge, wash, sel, dim. A row is one line; what
+                  it holds opens under it as rows of the same table (tr.kid), never a table in a cell.
+     ui-field     a label, its control, its number or unit, and the hint under. .slide is a slider
+                  with a number that can be typed: every slider has one.
+     ui-frame     holds a section.                        ui-pick    a card you choose, sunk in a frame.
+
+   A FRAME NEVER SITS IN A FRAME, A CARD NEVER HOLDS A CARD, AND WHAT OPENS
+   IS A ROW.
+   ==================================================================== */
+:root {
+    --m-ok: var(--ok);
+    --m-bad: var(--danger);
+    --m-warn: #e5a03a;
+    --m-info: #5bc8e8;
+    --m-hot: var(--accent);
+    --m-idle: var(--faint);
+}
+.m-ok { --m: var(--m-ok); }
+.m-warn { --m: var(--m-warn); }
+.m-bad { --m: var(--m-bad); }
+.m-info { --m: var(--m-info); }
+.m-hot { --m: var(--m-hot); }
+.m-idle { --m: var(--m-idle); }
+
+/* ── pill, lamp, badge ───────────────────────────────────────────────── */
+.ui-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: var(--mono); font-size: 10px; line-height: 1.5; white-space: nowrap;
+    padding: 2px 8px; border-radius: 999px; background: transparent;
+    border: 1px solid color-mix(in srgb, var(--m, var(--border)) 70%, var(--border));
+    color: var(--m, var(--text-dim));
+}
+.ui-pill.head { font-size: .72rem; padding: 4px 10px; }
+
+.ui-lamp { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--m, currentColor); }
+.ui-lamp.live { animation: ui-lamp-live 1.6s ease-out infinite; }
+.ui-lamp.off { background: transparent; box-shadow: inset 0 0 0 1px var(--faint); }
+@keyframes ui-lamp-live {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--m, currentColor) 60%, transparent); }
+    to { box-shadow: 0 0 0 7px transparent; }
+}
+
+.ui-badge {
+    display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px; color: var(--m, var(--text-dim));
+}
+
+/* ── hint, banner, flash ─────────────────────────────────────────────── */
+.ui-hint { display: block; margin: 5px 0 0; font-size: 12px; line-height: 1.45; color: var(--m, var(--text-dim)); max-width: 60ch; }
+
+.ui-banner {
+    background: color-mix(in srgb, var(--m, var(--accent)) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--m, var(--accent)) 35%, var(--border));
+    border-left: 3px solid var(--m, var(--accent));
+    border-radius: 9px; padding: 10px 14px; margin-bottom: 10px; font-size: 13px;
+}
+.ui-banner b { color: var(--text); }
+.ui-banner .why { display: block; color: var(--text-dim); margin-top: 3px; }
+
+.ui-flash {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 14px; border-radius: 9px; margin-bottom: 10px; font-size: 13px; font-weight: 500;
+    background: var(--m, var(--accent)); color: #0b0f0c;
+}
+.ui-flash.m-bad { color: #fff; }
+.ui-flash button { background: transparent; border: 0; color: inherit; font-size: 18px; line-height: 1; padding: 0 2px; cursor: pointer; }
+
+/* ── progress: each step, and the whole ──────────────────────────────── */
+.ui-steps { display: flex; list-style: none; padding: 0; margin: 4px 0 8px; gap: 4px; }
+.ui-steps li { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--faint); }
+.ui-steps li i { display: block; height: 4px; border-radius: 999px; background: var(--surface-2); }
+.ui-steps li.past { color: var(--text-dim); }
+.ui-steps li.past i { background: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
+.ui-steps li.now { color: color-mix(in srgb, var(--accent) 65%, #fff); font-weight: 600; }
+.ui-steps li.now i { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.ui-steps li.bad { color: var(--m-bad); }
+.ui-steps li.bad i { background: var(--m-bad); }
+
+.ui-bar { height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.ui-bar > i { display: block; height: 100%; border-radius: 999px; transition: width .4s ease;
+              background: linear-gradient(90deg, color-mix(in srgb, var(--m, var(--accent)) 55%, var(--bg)), var(--m, var(--accent))); }
+.ui-bar.big { height: 8px; }
+
+/* ── waiting is always shown ─────────────────────────────────────────── */
+.ui-skel { height: 30px; border-bottom: 1px solid var(--border); background-size: 200% 100%;
+           background-image: linear-gradient(90deg, transparent, var(--surface), transparent); animation: ui-pulse 1.3s ease-in-out infinite; }
+@keyframes ui-pulse { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.ui-spin { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -2px; margin-right: 6px;
+           border: 2px solid var(--border); border-top-color: var(--accent); animation: ui-spin 0.8s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+.ui-empty { color: var(--text-dim); padding: 24px; text-align: center; border: 1px dashed var(--border); border-radius: 10px; }
+
+/* ── the log ─────────────────────────────────────────────────────────── */
+.ui-log { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: #0b0f0c; }
+.ui-log > header { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; font-size: 12.5px;
+                   background: var(--surface); border-bottom: 1px solid var(--border); }
+.ui-log > header b { font-weight: 600; }
+.ui-log > header .n { color: var(--faint); margin-right: auto; }
+.ui-log pre { margin: 0; padding: 10px 14px; max-height: 340px; overflow: auto; scrollbar-width: thin;
+              font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--text-dim); white-space: pre-wrap; word-break: break-word; }
+.ui-log.small pre { max-height: 110px; }
+.ui-log > footer { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-size: 12px; color: var(--faint);
+                   background: var(--surface); border-top: 1px solid var(--border); }
+
+/* ── the modal, and what is made from it ─────────────────────────────── */
+.ui-modal-back { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+                 padding: 16px; background: rgba(0, 0, 0, .6); }
+.ui-modal { display: flex; flex-direction: column; overflow: hidden; width: min(440px, 100%); max-height: calc(100vh - 48px);
+            background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.ui-modal.wide { width: min(880px, 100%); }
+.ui-modal > header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.ui-modal > header h3 { flex: 1; min-width: 0; margin: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-modal > header .x { background: transparent; border: 0; color: var(--text-dim); font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; }
+.ui-modal > .body { padding: 14px; font-size: 13px; overflow: auto; }
+.ui-modal > .body.flush { padding: 0; }
+.ui-modal > .body img, .ui-modal > .body video { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+.ui-modal > .body .cap { padding: 10px 14px; font-size: 12.5px; color: var(--text-dim); }
+.ui-modal > .body .ui-log { border: 0; border-radius: 0; }
+.ui-modal > footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.ui-modal > footer .left { margin-right: auto; }
+
+/* ── a list beside its detail; a thing that scrolls by itself; the well ── */
+.ui-split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+/* ui-scroll: no taller than --well-h (340px unless said), scrolling inside that, the wheel kept in it.
+   .fit: as tall as the window left under it instead; uiFit() in the shell keeps that true. */
+.ui-scroll { max-height: var(--well-h, 340px); overflow-y: auto; overscroll-behavior: contain;
+             scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.ui-scroll.fit { max-height: var(--well-h, calc(100vh - 24px)); }
+.ui-scroll:hover { scrollbar-color: var(--faint) transparent; }
+
+.ui-well { display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+           background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; }
+.ui-well > header { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--border);
+                    font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+.ui-well > header .n { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--faint); }
+.ui-well > .rows { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.ui-well > footer { padding: 6px; border-top: 1px solid var(--border); }
+.ui-well > footer .btn { width: 100%; }
+
+.ui-row { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+.ui-row.folds, .ui-row.picks { cursor: pointer; }
+.ui-row.folds:hover, .ui-row.picks:hover { background: var(--surface); }
+.ui-row .name { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.ui-row .say { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row .right { display: flex; gap: 6px; margin-left: auto; flex: 0 0 auto; }
+.ui-row.sel, .ui-row.is-open { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+.ui-row.is-open > .seren-chev { transform: rotate(45deg); color: var(--accent); }
+.ui-row-body { padding: 12px 14px 14px 34px; font-size: 13px; background: var(--surface);
+               border-bottom: 1px solid var(--border); box-shadow: inset 3px 0 0 var(--accent); }
+.ui-row-body[hidden] { display: none; }
+.ui-well .ui-row:last-child, .ui-well .ui-row-body:last-child { border-bottom: 0; }
+
+/* ── the table ───────────────────────────────────────────────────────── */
+.ui-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ui-table th { text-align: left; white-space: nowrap; padding: 7px 10px; border-bottom: 1px solid var(--border);
+               font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.ui-table td { height: 34px; padding: 0 10px; border-bottom: 1px solid var(--border); vertical-align: middle;
+               white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+.ui-table .n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ui-table .act { text-align: right; width: 1%; }
+.ui-table tbody tr:hover > td { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+/* the coverings: an edge down the left, a wash across, chosen, dimmed. An edge or a wash takes a meaning. */
+.ui-table tr.edge > td:first-child { box-shadow: inset 3px 0 0 var(--m, var(--accent)); }
+.ui-table tr.wash > td { background: color-mix(in srgb, var(--m, var(--accent)) 9%, transparent); }
+.ui-table tr.sel > td { background: var(--surface); }
+.ui-table tr.sel > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.ui-table tr.dim > td { color: var(--faint); }
+/* a row that holds more opens under itself, as rows of the same table */
+.ui-table .fold { width: 22px; padding: 0 8px 0 0; background: transparent; border: 0; color: var(--text-dim); cursor: pointer; font: inherit; }
+.ui-table tr.is-open .fold { color: var(--accent); }
+.ui-table tr.is-open .fold .seren-chev { transform: rotate(45deg); }
+.ui-table tr.kid > td { height: 30px; font-size: 12.5px; background: var(--bg-2);
+                        border-bottom-color: color-mix(in srgb, var(--border) 55%, transparent); }
+.ui-table tr.kid > td:first-child { padding-left: 40px; }
+.ui-table tr.kid[hidden] { display: none; }
+/* a button in a row is shorter than the row, so two rows of buttons never touch */
+.ui-table td .btn { height: 24px; padding: 0 10px; font-size: 12px; line-height: 1; }
+.ui-table tr.kid td .btn { height: 20px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+
+/* ── the field ───────────────────────────────────────────────────────── */
+.ui-field { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; margin: 9px 0; }
+.ui-field > label { color: var(--text-dim); font-size: 13px; }
+.ui-field > .ui-hint { grid-column: 2 / -1; margin: 0; }
+.ui-field > .wide { grid-column: 2 / -1; }
+.ui-field > input.wide, .ui-field > select.wide, .ui-field > textarea.wide { width: 100%; }
+.ui-field > span.wide { display: flex; align-items: center; gap: 8px; }
+.ui-field input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); }
+.ui-field .numbox { display: inline-flex; align-items: center; gap: 5px; }
+.ui-field .numbox input { width: 74px; text-align: right; font-family: var(--mono); padding-right: 6px; }
+.ui-field .numbox .unit { min-width: 18px; font-size: 12px; color: var(--faint); }
+
+/* ── frame and pick ──────────────────────────────────────────────────── */
+.ui-frame { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: var(--gap); }
+.ui-frame > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.ui-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.ui-pick { display: grid; gap: 4px; align-content: start; text-align: left; cursor: pointer; font: inherit; color: var(--text);
+           background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+.ui-pick:hover:not(:disabled) { background: var(--bg-2); border-color: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
+.ui-pick.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ui-pick:disabled { opacity: .55; cursor: not-allowed; }
+.ui-pick b { font-weight: 600; }
+.ui-pick span { font-size: 12.5px; line-height: 1.45; color: var(--text-dim); }
+
+@media (max-width: 860px) {
+    .ui-split { grid-template-columns: 1fr; }
+    .ui-scroll.fit { max-height: 46vh; }
+}
+@media (max-width: 560px) {
+    .ui-field { grid-template-columns: 1fr auto; }
+    .ui-field > label, .ui-field > .ui-hint, .ui-field > .wide { grid-column: 1 / -1; }
+}

@@ -113,7 +113,9 @@ def render_shell(
     any buttons in its scripts.js.
     """
     out = (_HERE / "shell.html").read_text(encoding="utf-8")
-    out = out.replace(_MARKERS["tokens"], (_HERE / "tokens.css").read_text(encoding="utf-8"))
+    # the tokens, then the pieces built on them (pieces.css: every name ui- or m-)
+    out = out.replace(_MARKERS["tokens"], (_HERE / "tokens.css").read_text(encoding="utf-8")
+                      + "\n" + (_HERE / "pieces.css").read_text(encoding="utf-8"))
     out = out.replace(_MARKERS["accent"], accent)
     out = out.replace(_MARKERS["title"], title)
     out = out.replace(_MARKERS["brand"], brand)

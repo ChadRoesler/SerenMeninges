@@ -28,11 +28,54 @@ construction:
   `SEREN_<X>_ALLOW_OPEN_LAN=1`) and get a banner every boot instead. Widening
   is a thing you did, not a thing that happened.
 - **`render_shell()`** — the viewer's shared shell + design tokens (leaves keep
-  their own tabs).
+  their own tabs), and **the pieces**: the pill, the badge, the table, the
+  dialog and the rest, drawn once for every viewer. See below.
 
 The governing rule: **core holds contracts and mechanisms, never anything
 redesign-prone.** Each module's docstring carries the reasoning for the piece
 it owns.
+
+## The pieces
+
+Fourteen viewers sit on the shell, and by December 2026 thirteen of them had
+drawn their own chips (under six names), nine their own tables, six their own
+dialogs. `viewer/pieces.css` and the script in `viewer/shell.html` draw those
+things once. A viewer writes the markup and nothing else.
+
+**Every piece is named `ui-…` and every meaning `m-…`, and the shell touches
+no other name.** A viewer's own `.badge` or `.hint` goes on meaning what it
+meant; a viewer moves to a piece by changing its markup and deleting its own
+rule, one family at a time. `tests/test_pieces.py` holds the stylesheet and
+the script to that.
+
+| Piece | What it is |
+|---|---|
+| `ui-pill` (`.head`) | What a thing **is**: a state or a kind. Mono, outlined. |
+| `ui-lamp` (`.live`, `.off`) | A dot or an LED. Takes its colour from where it sits. |
+| `ui-badge` | What was **decided** about a thing: a verdict. Square, capitals. |
+| `ui-hint` | The explanation, written under the thing. There are no hover tips. |
+| `ui-banner` / `ui-flash` | Something is so and stays said / something just happened. |
+| `ui-steps` + `ui-bar` | Each step of a job by name, and how far along the whole is. |
+| `ui-skel`, `ui-spin`, `ui-empty` | Something is always drawn while a thing loads; an empty place says so. |
+| `ui-log` | A log: the last lines, the rest a press away, Copy all, Save. `uiLog(el, lines, opts)` |
+| `ui-modal` | One dialog, and the uses made from it: `uiModal()`, `uiConfirm()`, `uiLogModal()`, `uiImageModal()` |
+| `ui-split`, `ui-scroll` (`.fit`), `ui-well`, `ui-row` (`.folds`) | A list beside its detail; a thing that scrolls by itself; a list in a frame; a one-line row that opens the `ui-row-body` under it. |
+| `ui-table` | The table. Coverings on a row: `edge`, `wash`, `sel`, `dim`. A row is one line; what it holds opens under it as `tr.kid` rows. |
+| `ui-field` (`.slide`) | A label, its control, its number or unit, the hint under. A slider always has a number that can be typed. |
+| `ui-frame`, `ui-pick` | A frame holds a section; a pick is a card you choose, sunk in it. |
+
+Meanings: put `m-ok`, `m-warn`, `m-bad`, `m-info`, `m-hot` or `m-idle` on a
+piece, or on anything around it, and the piece takes that colour. A colour
+says the same thing wherever it is.
+
+Three rules that are not in the CSS: a frame never sits in a frame, a card
+never holds a card, and what opens is a row. A confirm's buttons are named
+for what they do ("Keep it" / "Delete it"), never Yes / No.
+
+`python specimen/render.py out.html` draws every piece on one page through
+the real shell; add `?selftest=1` to its address and it presses everything
+itself and writes what happened into the page title. The Kitchen keeps its
+own look and uses none of this.
 
 ## Extras
 

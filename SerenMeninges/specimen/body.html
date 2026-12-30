@@ -1,0 +1,152 @@
+<div class="sp-rooms" id="rooms"></div>
+
+<section class="view" id="pieces">
+  <p class="sp-lead">Every shared piece, drawn by the shell's own pieces.css and worked by the shell's own script. A viewer writes this markup and nothing else. The words in italics are Chad's rulings of 29 and 30 Dec 2026.</p>
+
+  <div class="spc"><h4>Pill <code>ui-pill · .head · m-ok m-warn m-bad m-info m-hot m-idle</code></h4>
+    <p class="sp-said">"Chips/pills should follow the Mono Outlined Pills, keep the coalesce on colors... pill shape centered two modes head and regular"</p>
+    <div class="sp-line"><span class="ui-pill">plain</span> <span class="ui-pill m-ok">ok</span> <span class="ui-pill m-warn">warn</span> <span class="ui-pill m-bad">bad</span>
+      <span class="ui-pill m-info">info</span> <span class="ui-pill m-hot">hot</span> <span class="ui-pill m-idle">idle</span>
+      <span class="ui-pill m-ok"><i class="ui-lamp live"></i>running</span> <span class="ui-pill">tier-short</span></div>
+    <div class="sp-line"><span class="ui-pill head">this box: the Spark</span> <span class="ui-pill head m-ok"><i class="ui-lamp"></i>all up</span>
+      <span class="ui-pill head m-bad"><i class="ui-lamp"></i>2 down</span></div></div>
+
+  <div class="spc"><h4>Lamp <code>ui-lamp · .live · .off</code></h4>
+    <p class="sp-said">"Leds and Dots are kinda the same thing so we need to bring those into norm as well"</p>
+    <div class="sp-line"><span class="m-ok"><i class="ui-lamp"></i></span> <span class="m-warn"><i class="ui-lamp"></i></span> <span class="m-bad"><i class="ui-lamp"></i></span>
+      <span class="m-info"><i class="ui-lamp live"></i></span> <span class="m-idle"><i class="ui-lamp"></i></span> <i class="ui-lamp off"></i>
+      <span class="ui-hint" style="margin: 0">A lamp takes its colour from the pill or the meaning it sits in.</span></div></div>
+
+  <div class="spc"><h4>Badge <code>ui-badge</code></h4>
+    <p class="sp-said">"Badges should be hippocampus styled."</p>
+    <div class="sp-line"><span class="ui-badge">badge</span> <span class="ui-badge m-ok">approved</span> <span class="ui-badge m-bad">denied</span>
+      <span class="ui-badge m-hot">pending</span> <span class="ui-badge m-warn">terminal</span></div>
+    <span class="ui-hint">A pill says what a thing is. A badge says what was decided about it.</span></div>
+
+  <div class="spc"><h4>Hint <code>ui-hint</code></h4>
+    <p class="sp-said">"no hover things, just the hint below/after it, makes it easier to tell right away"</p>
+    <input placeholder="a name for it" style="width: 300px" /><span class="ui-hint">Letters, numbers and dashes. It becomes the folder's name.</span>
+    <span class="ui-hint m-bad">No spaces or punctuation: try my-chats.</span></div>
+
+  <div class="spc"><h4>Banner and flash <code>ui-banner · ui-flash</code></h4>
+    <p class="sp-said">"theatre observatory and loadstar all win on error bannering and such"</p>
+    <div style="max-width: 620px">
+    <div class="ui-banner m-bad"><b>The box did not answer.</b><span class="why">503 Service Unavailable, three tries. What is below is from the last good answer.</span></div>
+    <div class="ui-banner m-warn"><b>2 services are behind.</b><span class="why">Memory 5.23.0 to 5.24.0, Loci 5.15.0 to 5.16.0.</span></div>
+    <div class="ui-banner m-ok"><b>Everything is up to date.</b></div>
+    <div class="ui-banner"><b>An upgrade is running.</b><span class="why">Step 3 of 7: seren-memory on the NUC.</span></div>
+    <div class="ui-flash m-ok" id="flashOk"><span>Restarted seren-memory-wren.</span><button aria-label="Dismiss">×</button></div>
+    <div class="ui-flash m-bad"><span>Could not restart seren-loci-wren: unit not found.</span><button aria-label="Dismiss">×</button></div></div></div>
+
+  <div class="spc"><h4>Progress <code>ui-steps · ui-bar</code></h4>
+    <p class="sp-said">"it has the per job and overall, and those all mean something real. specially thinking of things like soma that have multi steps"</p>
+    <div style="max-width: 620px">
+    <ul class="ui-steps"><li class="past"><i></i>Reading your data</li><li class="past"><i></i>Getting the model</li><li class="now"><i></i>Learning</li><li><i></i>Testing itself</li><li><i></i>Saving the result</li></ul>
+    <div class="ui-bar big"><i style="width: 46%"></i></div>
+    <h5>a step failed</h5>
+    <ul class="ui-steps"><li class="past"><i></i>Build</li><li class="past"><i></i>Erase</li><li class="bad"><i></i>Write</li><li><i></i>Verify</li><li><i></i>Reboot</li></ul>
+    <div class="ui-bar big m-bad"><i style="width: 52%"></i></div></div></div>
+
+  <div class="spc"><h4>Empty and loading <code>ui-skel · ui-spin · ui-empty</code></h4>
+    <p class="sp-said">"visual feed back is key, so that when i toss this off to the carpenter, printer or accountant, they dont thing something is stuck or errored or frozen"</p>
+    <div class="sp-line top"><div style="width: 260px"><div class="ui-skel"></div><div class="ui-skel"></div><div class="ui-skel"></div></div>
+      <div><span class="ui-spin"></span> Loading your trainings…<span class="ui-hint">If the box is busy, this can take a few seconds.</span></div>
+      <div class="ui-empty">Nothing here yet.<span class="ui-hint">Start one and it shows up here.</span></div></div></div>
+
+  <div class="spc"><h4>Log <code>ui-log · uiLog(el, lines, opts)</code></h4>
+    <p class="sp-said">"Observatory meets Lyceium and have a one night stand, and the child is born, that has a show more for logs, and a copy all thing... and maybe a save log"</p>
+    <div id="demoLog" style="max-width: 760px"></div></div>
+
+  <div class="spc"><h4>Modal <code>uiModal · uiConfirm · uiLogModal · uiImageModal</code></h4>
+    <p class="sp-said">"a base, then a token one, a log one, image one, basicly the repeated use cases" · "yes confirm are you sure buttons should be its own modal stuffs"</p>
+    <div class="sp-line"><button class="btn" onclick="demoBase()">The base</button> <button class="btn" onclick="demoConfirm()">Confirm</button>
+      <button class="btn" onclick="demoLogModal()">A log</button> <button class="btn" onclick="demoImage()">A picture</button>
+      <span class="ui-hint" style="margin: 0" id="confirmSaid">Press one: these are the real dialogs.</span></div>
+    <div class="sp-line top">
+      <div><div class="sp-tag">the base, drawn flat</div><div class="ui-modal-back sp-flat"><div class="ui-modal"><header><h3>A title</h3><button class="x">×</button></header>
+        <div class="body">Whatever the viewer puts here.</div><footer><button class="btn small">Cancel</button><button class="btn small primary">Do it</button></footer></div></div></div>
+      <div><div class="sp-tag">confirm, drawn flat</div><div class="ui-modal-back sp-flat"><div class="ui-modal"><header><h3>Delete this bundle?</h3><button class="x">×</button></header>
+        <div class="body">wren-live-d7b65f44 and its 3 configs go. The 12 runs that name it stay, and lose their baseline.<span class="ui-hint">This cannot be undone.</span></div>
+        <footer><button class="btn small">Keep it</button><button class="btn small danger">Delete it</button></footer></div></div></div>
+    </div></div>
+
+  <div class="spc"><h4>List beside detail, in a well <code>ui-split · ui-well · ui-row</code></h4>
+    <p class="sp-said">"i think the lyceup lisdt and well are good, just need some sort of boarder around the list to show its more of a list"</p>
+    <div class="ui-split">
+      <div class="ui-well"><header>Trainings <span class="n">16 of 28</span></header>
+        <div class="rows" id="demoRows" style="max-height: 222px"></div>
+        <footer><button class="btn small ghost">Show 12 more</button></footer></div>
+      <div class="ui-frame" style="margin: 0"><h3>qwen3-1-7b-hip-light</h3>
+        <span class="ui-hint">The list sits in the same kind of frame as the detail. Its head names it and counts it; Show more is pinned under the rows; the rows scroll inside.</span></div></div>
+    <h5>a thing that scrolls by itself: ui-scroll (and ui-scroll fit, which is as tall as the window left under it)</h5>
+    <div class="ui-scroll" style="--well-h: 96px; max-width: 520px; border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px" id="demoScroll"></div></div>
+
+  <div class="spc"><h4>Table <code>ui-table · tr.edge tr.wash tr.sel tr.dim · tr.kid · .fold</code></h4>
+    <p class="sp-said">"we dteremine a base table, and have a base covering type for like the things like the little line things and the coloration... the rows get too large and look like poop from a butt... a sub table in one collumn"</p>
+    <table class="ui-table"><thead><tr><th>Service</th><th>Where</th><th class="n">Version</th><th>State</th><th>Covering</th></tr></thead><tbody>
+      <tr><td>seren-memory</td><td>the NUC</td><td class="n">5.24.0</td><td><span class="ui-pill m-ok"><i class="ui-lamp"></i>up</span></td><td>none</td></tr>
+      <tr class="edge m-warn"><td>seren-loci</td><td>the NUC</td><td class="n">5.15.0</td><td><span class="ui-pill">behind</span></td><td>edge + m-warn</td></tr>
+      <tr class="edge m-bad"><td>seren-probe</td><td>the NUC</td><td class="n">5.23.0</td><td><span class="ui-pill"><i class="ui-lamp"></i>down</span></td><td>edge + m-bad</td></tr>
+      <tr class="wash m-info"><td>seren-lyceum</td><td>the Spark</td><td class="n">1.6.0</td><td><span class="ui-pill"><i class="ui-lamp live"></i>upgrading</span></td><td>wash + m-info</td></tr>
+      <tr class="sel"><td>seren-hippocampus</td><td>the NUC</td><td class="n">5.14.1</td><td><span class="ui-pill m-ok"><i class="ui-lamp"></i>up</span></td><td>sel</td></tr>
+      <tr class="dim"><td>seren-theatre</td><td>the desktop</td><td class="n">2.3.0</td><td><span class="ui-pill m-idle">off</span></td><td>dim</td></tr>
+    </tbody></table>
+    <h5>a row is one line; what it holds opens under it</h5>
+    <table class="ui-table" id="demoFold"><thead><tr><th>Bundle</th><th>Installed</th><th class="n">Size</th><th class="n">Runs</th><th>Configs</th><th></th></tr></thead><tbody>
+      <tr class="is-open" data-kids="b1"><td><button class="fold" aria-expanded="true" aria-label="Show its configs"><span class="seren-chev"></span></button>wren-live-d7b65f44</td><td>3 Dec</td><td class="n">48 MB</td><td class="n">12</td>
+        <td><span class="ui-pill">3 configs</span> <span class="ui-pill m-hot">rel in use</span></td><td class="act"><button class="btn ghost">Export</button></td></tr>
+      <tr class="kid edge m-hot" data-of="b1"><td>rel</td><td colspan="3">the release pins, as shipped</td><td><span class="ui-pill m-hot">in use</span></td><td class="act"></td></tr>
+      <tr class="kid" data-of="b1"><td>house</td><td colspan="3">with HabitFloor on</td><td></td><td class="act"><button class="btn">Use</button></td></tr>
+      <tr class="kid" data-of="b1"><td>before</td><td colspan="3">Memory 5.13, for comparison</td><td></td><td class="act"><button class="btn">Use</button></td></tr>
+      <tr data-kids="b2"><td><button class="fold" aria-expanded="false" aria-label="Show its configs"><span class="seren-chev"></span></button>vellmarch-2f1a90c3</td><td>24 Nov</td><td class="n">9 MB</td><td class="n">4</td>
+        <td><span class="ui-pill">1 config</span></td><td class="act"><button class="btn ghost">Export</button></td></tr>
+      <tr class="kid" data-of="b2" hidden><td>page</td><td colspan="3">the 21 detail questions</td><td></td><td class="act"><button class="btn">Use</button></td></tr>
+    </tbody></table></div>
+
+  <div class="spc"><h4>Field <code>ui-field · .slide · .numbox</code></h4>
+    <p class="sp-said">"labels and fields, psycheon and soma have the best cluster" · "any slider should have a number enter area cause OF MEEEEEE"</p>
+    <div style="max-width: 580px">
+    <div class="ui-field"><label for="fName">Name</label><input id="fName" class="wide" value="desk-chan" maxlength="24" /><span class="ui-hint">Up to 24 letters. It is what the body answers to.</span></div>
+    <div class="ui-field"><label for="fWorn">Worn by</label><select id="fWorn" class="wide"><option>wren</option><option>nobody</option></select><span class="ui-hint">Which mind lives in this body.</span></div>
+    <div class="ui-field"><label for="fNight">Night</label><span class="wide"><input type="checkbox" id="fNight" checked /> <label for="fNight">Dim it at night</label></span></div>
+    <div class="ui-field slide"><label for="fLights">Lights</label><input type="range" id="fLights" min="0" max="100" value="60" />
+      <span class="numbox"><input type="number" min="0" max="100" value="60" aria-label="Lights, percent" /><span class="unit">%</span></span>
+      <span class="ui-hint">0 is off, 100 is full. At night this is held to 20 or less.</span></div>
+    <div class="ui-field slide" id="slideSpeed"><label for="fSpeed">Speed</label><input type="range" id="fSpeed" min="100" max="1000" step="50" value="300" />
+      <span class="numbox"><input type="number" min="100" max="1000" step="50" value="300" aria-label="Speed, milliseconds" /><span class="unit">ms</span></span>
+      <span class="ui-hint">How long a move takes, in steps of 50. Smaller is faster and louder.</span></div></div></div>
+
+  <div class="spc"><h4>Frame and pick <code>ui-frame · ui-picks · ui-pick · .on</code></h4>
+    <p class="sp-said">"Lyceum for cards, buuuuut that comes with the caviat of maybe re-reviewing how we do the workbench stuffs. since its like cards in cards?"</p>
+    <div class="ui-frame"><h3>How hard should it study?</h3>
+      <div class="ui-picks"><button class="ui-pick"><b>Light</b><span>One pass. Quick, and it keeps most of what the model already was.</span></button>
+        <button class="ui-pick on"><b>Normal</b><span>Two passes. The one to start with.</span></button>
+        <button class="ui-pick"><b>Thorough</b><span>Four passes. Learns the examples hardest.</span></button>
+        <button class="ui-pick" disabled><b>On a bigger box</b><span>Needs 64 GB. This box has 24.</span></button></div></div>
+    <h5>a frame never sits in a frame, a card never holds a card, and what opens is a row</h5>
+    <div class="ui-frame" id="demoTools">
+      <div class="ui-well"><header>Memory <span class="n">3 of 34 tools</span></header>
+        <div class="ui-row folds"><span class="seren-chev"></span><span class="name">Search memory</span><span class="say">Search all of memory in one call.</span><span class="right"><span class="ui-pill m-ok"><i class="ui-lamp"></i>enabled</span><span class="ui-pill">component</span></span></div>
+        <div class="ui-row-body" hidden><code>search</code> · memory, over mcp</div>
+        <div class="ui-row folds is-open"><span class="seren-chev"></span><span class="name">Remember</span><span class="say">Write a short-term memory.</span><span class="right"><span class="ui-pill m-ok"><i class="ui-lamp"></i>enabled</span><span class="ui-pill">component</span></span></div>
+        <div class="ui-row-body"><code>remember</code> · memory, over mcp
+          <table class="ui-table" style="max-width: 560px; margin-top: 8px"><thead><tr><th>Parameter</th><th>Kind</th><th>Needed</th></tr></thead><tbody>
+            <tr><td>content</td><td>string</td><td><span class="ui-badge m-hot">required</span></td></tr>
+            <tr><td>topic</td><td>string</td><td>optional</td></tr></tbody></table></div>
+        <div class="ui-row folds"><span class="seren-chev"></span><span class="name">Recall</span><span class="say">Search the right brain alone.</span><span class="right"><span class="ui-pill m-ok"><i class="ui-lamp"></i>enabled</span><span class="ui-pill">component</span></span></div>
+        <div class="ui-row-body" hidden><code>recall</code> · memory, over mcp</div>
+        <footer><button class="btn small ghost">Show 12 more</button></footer></div></div></div>
+</section>
+
+<section class="view" id="before">
+  <p class="sp-lead">What the shell has drawn since 24 Oct 2026, unchanged: every viewer already uses these.</p>
+  <div class="spc"><h4>Buttons <code>.btn · .primary .ghost .danger .small .big</code></h4><div class="sp-line">
+    <button class="btn">.btn</button> <button class="btn primary">.btn.primary</button> <button class="btn ghost">.btn.ghost</button>
+    <button class="btn danger">.btn.danger</button> <button class="btn small">.btn.small</button> <button class="btn big primary">.btn.big</button>
+    <button class="btn" disabled>disabled</button></div></div>
+  <div class="spc"><h4>Fields</h4><div class="sp-line"><input placeholder="a text field" /> <select><option>a combo box</option></select>
+    <label><input type="checkbox" checked /> a checkbox</label> <label><input type="radio" checked /> a radio</label> <input type="file" /></div></div>
+  <div class="spc"><h4>Card, fold, quiet text</h4><div class="sp-line top"><div class="card" style="width: 300px">A <code>.card</code>.<br><span class="muted">.muted text inside it.</span></div>
+    <details style="width: 300px"><summary>A fold: one chevron everywhere</summary><p class="muted">What was folded away.</p></details></div></div>
+  <div class="spc"><h4>The token dialog</h4><button class="btn" onclick="openToken()">Open it</button></div>
+</section>

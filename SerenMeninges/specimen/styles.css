@@ -1,0 +1,17 @@
+/* The specimen's own layout, and nothing a viewer would use. */
+main { max-width: 1240px; } body { font-size: 14px; }
+.sp-rooms { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 14px 22px 0; max-width: 1240px; }
+.sp-room { font-size: 12px; padding: 3px 9px 3px 7px; border-radius: 999px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; }
+.sp-room::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); margin-right: 6px; }
+.sp-room.on { color: var(--text); border-color: var(--dot); }
+.sp-lead { margin: 0 0 18px; max-width: 760px; line-height: 1.5; color: var(--text-dim); }
+.spc { border-top: 1px solid var(--border); padding: 14px 0 18px; max-width: 960px; }
+.spc > h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); font-weight: 600; }
+.spc > h4 code { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--faint); margin-left: 10px; font-family: var(--mono); }
+.spc h5 { margin: 14px 0 6px; font-size: 12px; font-weight: 500; color: var(--faint); }
+.sp-said { color: var(--text-dim); font-size: 12.5px; margin: 0 0 10px; max-width: 760px; line-height: 1.5; font-style: italic; }
+.sp-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.sp-line.top { align-items: flex-start; gap: 22px; }
+.sp-tag { font: 11px var(--mono); color: var(--faint); margin-bottom: 5px; }
+.sp-flat { position: static; background: none; padding: 0; display: block; }   /* a dialog drawn in the page, not over it */
+.sp-flat > .ui-modal { width: 330px; box-shadow: none; }

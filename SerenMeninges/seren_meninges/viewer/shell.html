@@ -186,6 +186,219 @@ function keepingScroll(el, fn){
   return out;
 }
 
+// ── the pieces (30 Dec 2026): what the ui- classes in pieces.css DO ───
+// Each is one listener on the document, so a piece works the moment a leaf
+// paints it and again after every repaint: nothing to wire up, nothing to
+// wire up twice.
+
+// uiHold(v, lo, hi, step) - a typed number, held to the ends and the step.
+function uiHold(v, lo, hi, step){
+  step = step > 0 ? step : 1;
+  const n = lo + Math.round((v - lo) / step) * step;
+  return Math.min(hi, Math.max(lo, +n.toFixed(6)));
+}
+
+// A slider and the number beside it move each other (.ui-field.slide: one
+// range, one number). Typing is heard at once; leaving the box holds what
+// was typed to the ends and the step, and tells the slider's own listeners,
+// so a leaf that listens to its range never knows a number was typed.
+function uiSlide(e, settle){
+  const t = e.target, f = t && t.closest ? t.closest(".ui-field.slide") : null;
+  if (!f) return;
+  const range = f.querySelector('input[type="range"]'), box = f.querySelector('input[type="number"]');
+  if (!range || !box) return;
+  if (t === range) { box.value = range.value; return; }
+  if (t !== box) return;
+  const typed = box.value === "" || isNaN(+box.value) ? null : +box.value;
+  const v = typed === null ? +range.value : uiHold(typed, +range.min, +range.max, +range.step || 1);
+  if (settle) box.value = v;
+  if (typed === null && !settle) return;
+  if (+range.value !== v || settle) {
+    range.value = v;
+    if (settle) ["input", "change"].forEach(n => range.dispatchEvent(new Event(n, { bubbles: true })));
+  }
+}
+document.addEventListener("input", e => uiSlide(e, false));
+document.addEventListener("change", e => uiSlide(e, true));
+
+// What opens is a row, and it opens under itself: a .fold in a .ui-table row
+// shows the tr.kid rows whose data-of is that row's data-kids; a .ui-row.folds
+// shows the .ui-row-body after it. A press on a control inside a row is that
+// control's, not the row's. A flash goes away on its own button.
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const fold = t.closest(".ui-table .fold");
+  if (fold) {
+    const row = fold.closest("tr"), table = fold.closest(".ui-table"), open = !row.classList.contains("is-open");
+    row.classList.toggle("is-open", open);
+    fold.setAttribute("aria-expanded", open ? "true" : "false");
+    table.querySelectorAll("tr.kid").forEach(k => { if (k.dataset.of === row.dataset.kids) k.hidden = !open; });
+    return;
+  }
+  const row = t.closest(".ui-row.folds");
+  if (row && !t.closest("button, a, input, select, textarea, label")) {
+    const body = row.nextElementSibling, open = !row.classList.contains("is-open");
+    row.classList.toggle("is-open", open);
+    row.setAttribute("aria-expanded", open ? "true" : "false");
+    if (body && body.classList.contains("ui-row-body")) body.hidden = !open;
+    return;
+  }
+  const gone = t.closest(".ui-flash button");
+  if (gone) { gone.closest(".ui-flash").remove(); return; }
+  const did = t.closest(".ui-log [data-log]");
+  if (did) uiLogDo(did.closest(".ui-log"), did.dataset.log);
+});
+
+// uiLog(el, lines, opts) - a log in el (give it class="ui-log"): the last
+// lines showing, the earlier ones a press away, and Copy all / Save, which
+// take EVERY line and not only the ones on show. Call it again with new
+// lines to bring it up to date; it stays where the reader had it.
+//   opts.title  what it is called ("The log")      opts.step  lines a press adds (40)
+//   opts.name   the saved file's name, no extension ("log")
+function uiLogSlice(lines, showing, step){
+  const total = lines.length, shown = Math.min(Math.max(showing, 0), total), left = total - shown;
+  return { text: lines.slice(total - shown).join("\n"), shown, total, left,
+           more: left > 0 ? `Show ${Math.min(step, left)} earlier` : "That is all of it" };
+}
+function uiLog(el, lines, opts){
+  if (!el) return;
+  const was = el._uiLog, o = Object.assign({ title: "The log", step: 40, name: "log" }, was ? was.opts : {}, opts || {});
+  const st = el._uiLog = { lines: (lines || []).map(String), opts: o, showing: was ? was.showing : o.step };
+  if (!was) {
+    el.classList.add("ui-log");
+    el.innerHTML = `<header><b></b><span class="n"></span><button class="btn small ghost" data-log="copy">Copy all</button>`
+      + `<button class="btn small ghost" data-log="save">Save</button></header><pre></pre>`
+      + `<footer><button class="btn small ghost" data-log="more"></button><span class="say"></span></footer>`;
+  }
+  const pre = el.querySelector("pre"), atEnd = !was || pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 4;
+  const s = uiLogSlice(st.lines, st.showing, o.step);
+  el.querySelector("header b").textContent = o.title;
+  el.querySelector("header .n").textContent = `${s.shown} of ${s.total} lines`;
+  pre.textContent = s.text;
+  const more = el.querySelector('[data-log="more"]');
+  more.textContent = s.more; more.disabled = s.left <= 0;
+  if (atEnd) pre.scrollTop = pre.scrollHeight;
+}
+async function uiLogDo(el, what){
+  const st = el && el._uiLog;
+  if (!st) return;
+  const say = el.querySelector(".say"), all = st.lines.join("\n");
+  if (what === "more") {
+    st.showing += st.opts.step;
+    uiLog(el, st.lines);
+    el.querySelector("pre").scrollTop = 0;
+  } else if (what === "copy") {
+    try { await navigator.clipboard.writeText(all); }
+    catch (_) {                                  // no clipboard here (plain http, an old browser): the long way
+      const t = document.createElement("textarea");
+      t.value = all; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } finally { t.remove(); }
+    }
+    say.textContent = `Copied all ${st.lines.length} lines.`;
+  } else if (what === "save") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([all + "\n"], { type: "text/plain" }));
+    a.download = `${st.opts.name}-${new Date().toISOString().slice(0, 10)}.log`;
+    a.click(); URL.revokeObjectURL(a.href);
+    say.textContent = `Saved as ${a.download}.`;
+  }
+}
+
+// uiModal(opts) - THE dialog; every other one is made from it. Closes on its
+// x, on the dim around it, and on Esc. Returns { el, close }.
+//   opts.title   plain text                     opts.wide   the big one
+//   opts.html    the body, as markup YOU have escaped   opts.text   the body, as plain text
+//   opts.node    the body, as an element        opts.flush  no padding (a log, a picture)
+//   opts.foot    [{ label, kind: "primary"|"danger"|"ghost", value, keep, left, onPress }] the buttons,
+//                in order, on the right (left: true puts one on the left). A press closes with
+//                that value unless keep is set.            opts.onClose(value)
+function uiModal(opts){
+  const o = opts || {};
+  const back = document.createElement("div");
+  back.className = "ui-modal-back";
+  back.innerHTML = `<div class="ui-modal${o.wide ? " wide" : ""}" role="dialog" aria-modal="true"><header><h3></h3>`
+    + `<button class="x" aria-label="Close">×</button></header><div class="body${o.flush ? " flush" : ""}"></div></div>`;
+  back.querySelector("h3").textContent = o.title || "";
+  const body = back.querySelector(".body");
+  if (o.node) body.appendChild(o.node); else if (o.html != null) body.innerHTML = o.html; else body.textContent = o.text || "";
+  let closed = false;
+  const close = value => {
+    if (closed) return;
+    closed = true;
+    document.removeEventListener("keydown", esc);
+    back.remove();
+    if (o.onClose) o.onClose(value);
+  };
+  const esc = e => { if (e.key === "Escape") close(); };
+  if (o.foot && o.foot.length) {
+    const foot = document.createElement("footer");
+    o.foot.forEach(b => {
+      const btn = document.createElement("button");
+      btn.className = "btn small" + (b.kind ? " " + b.kind : "") + (b.left ? " left" : "");
+      btn.textContent = b.label;
+      btn.addEventListener("click", () => { if (b.onPress) b.onPress(); if (!b.keep) close(b.value); });
+      foot.appendChild(btn);
+    });
+    back.querySelector(".ui-modal").appendChild(foot);
+  }
+  back.addEventListener("click", e => { if (e.target === back || e.target.closest(".ui-modal > header .x")) close(); });
+  document.addEventListener("keydown", esc);
+  document.body.appendChild(back);
+  const first = back.querySelector(".body input, .body select, .body textarea, footer .btn.primary, footer .btn");
+  if (first && first.focus) first.focus();
+  return { el: back, close };
+}
+
+// uiConfirm(opts) - "are you sure". Resolves true only on the yes button;
+// the x, the dim, Esc and the no button are all a no. The title asks the
+// question, the text says what goes and what stays, and the two buttons are
+// named for what they DO: never Yes / No.
+//   opts.title, opts.text, opts.hint ("This cannot be undone.")
+//   opts.yes ("Do it"), opts.no ("Keep it"), opts.danger (the yes button deletes or stops something)
+function uiConfirm(opts){
+  const o = opts || {};
+  return new Promise(resolve => {
+    const body = document.createElement("div");
+    body.textContent = o.text || "";
+    if (o.hint) { const h = document.createElement("span"); h.className = "ui-hint"; h.textContent = o.hint; body.appendChild(h); }
+    uiModal({ title: o.title || "Are you sure?", node: body, onClose: v => resolve(v === true),
+              foot: [{ label: o.no || "Keep it", value: false }, { label: o.yes || "Do it", kind: o.danger ? "danger" : "primary", value: true }] });
+  });
+}
+
+// uiLogModal({ title, lines, name }) - a log, in the dialog.
+function uiLogModal(opts){
+  const o = opts || {}, box = document.createElement("div");
+  const m = uiModal({ title: o.title || "Log", node: box, flush: true, wide: true });
+  uiLog(box, o.lines || [], { name: o.name || "log", title: o.label || "The log", step: o.step || 80 });
+  return m;
+}
+
+// uiImageModal({ title, src, caption, foot }) - a picture, in the dialog.
+function uiImageModal(opts){
+  const o = opts || {}, box = document.createElement("div"), img = document.createElement("img");
+  img.src = o.src || ""; img.alt = o.title || "";
+  box.appendChild(img);
+  if (o.caption) { const c = document.createElement("div"); c.className = "cap"; c.textContent = o.caption; box.appendChild(c); }
+  return uiModal({ title: o.title || "", node: box, flush: true, wide: true, foot: o.foot });
+}
+
+// uiFit() - a .ui-scroll.fit is as tall as the window left under it: all of it
+// while its column is pinned, less while the header is still on the page above.
+// Kept as the page scrolls and the window changes; call it after a repaint.
+function uiFit(){
+  document.querySelectorAll(".ui-scroll.fit").forEach(el => {
+    if (!el.offsetParent) return;
+    const top = Math.max(12, el.getBoundingClientRect().top);
+    el.style.setProperty("--well-h", Math.max(160, window.innerHeight - top - 12) + "px");
+  });
+}
+document.addEventListener("scroll", e => {
+  if (!(e.target && e.target.classList && e.target.classList.contains("ui-scroll"))) uiFit();
+}, { passive: true, capture: true });
+if (window.addEventListener) window.addEventListener("resize", uiFit);
+
 // ── leaf-supplied tab logic ──────────────────────────────────────────
 //{{EXTRA_JS}}
         </script>
