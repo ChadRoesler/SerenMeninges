@@ -14,10 +14,12 @@ room(Q.get("room") || "Lyceum");
 
 const NAMES = ["qwen3-1-7b-hip-thorough","qwen3-1-7b-hip-light","qwen3-1-7b-hip","getting huihui-qwen3-vl","wren-krea2-lora-v3","wren-voice-v4",
   "consolidator-c4","consolidator-c3","consolidator-c2","consolidator-c1","consolidator-v2","wren-voice-v3"];
+// a list a keyboard can walk: each row is a button. The chosen one and a live one show their .under line.
 document.getElementById("demoRows").innerHTML = NAMES.map((n, i) =>
-  `<div class="ui-row picks ${i === 1 ? "sel" : ""}"><span class="name">${n}</span><span class="say">${i + 1}h ago</span>`
-  + `<span class="right"><span class="ui-pill ${i === 0 ? "m-hot" : i === 5 ? "m-bad" : "m-ok"}">${i === 0 ? "running" : i === 5 ? "failed" : "done"}</span></span></div>`).join("");
-
+  `<button class="ui-row picks ${i === 1 ? "sel" : ""} ${i === 0 ? "live" : ""}"><span class="title">${n}</span><span class="when">${i + 1}h ago</span>`
+  + `<span class="ui-pill ${i === 0 ? "m-hot" : i === 5 ? "m-bad" : "m-ok"}">${i === 0 ? `<i class="ui-lamp live"></i>training` : i === 5 ? "problem" : "done"}</span>`
+  + `<span class="under quiet">Qwen3-1.7B · hippocampus-lessons</span>`
+  + (i === 0 ? `<span class="ui-bar under quiet"><i style="width: 42%"></i></span>` : "") + `</button>`).join("");
 document.getElementById("demoScroll").innerHTML = NAMES.concat(NAMES).map(n => `<div>${n}</div>`).join("");
 const LINES = Array.from({ length: 180 }, (_, i) => `2026-12-30 11:${String(Math.floor(i / 3)).padStart(2, "0")}:${String((i * 20) % 60).padStart(2, "0")}  step ${i * 5}/900  loss ${(1.92 - i * 0.008).toFixed(3)}`);
 uiLog(document.getElementById("demoLog"), LINES, { name: "seren-lyceum-training" });
@@ -60,6 +62,13 @@ async function selftest() {
   out.log_lines_on_show = log.querySelector("pre").textContent.split("\n").length;
 
   $("#flashOk button").click(); out.flash_gone = !$("#flashOk");
+
+  const dr = document.querySelectorAll("#demoRows .ui-row"), shown = el => getComputedStyle(el.querySelector(".under")).display !== "none";
+  out.under_lines = [shown(dr[0]), shown(dr[1]), shown(dr[2])];            // live, chosen, neither
+  out.row_is_a_plain_line = [getComputedStyle(dr[2]).borderTopWidth, getComputedStyle(dr[2]).borderBottomWidth, getComputedStyle(dr[2]).borderRadius, getComputedStyle(dr[2]).backgroundColor];
+  const well = $("#emptyWell"), eb = well.querySelector(".ui-empty").getBoundingClientRect(), wb = well.getBoundingClientRect();
+  out.empty_stands_clear = [Math.round(eb.left - wb.left), Math.round(wb.right - eb.right), Math.round(wb.bottom - eb.bottom)];
+  out.empty_footer_hidden = getComputedStyle(well.querySelector("footer")).display;
 
   const p = uiConfirm({ title: "Sure?", text: "x", yes: "Go", no: "Stay", danger: true }); await tick();
   out.confirm_buttons = [...document.querySelectorAll(".ui-modal-back:not(.sp-flat) footer .btn")].map(b => b.textContent + (b.classList.contains("danger") ? "!" : ""));

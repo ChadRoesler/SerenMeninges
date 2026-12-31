@@ -59,7 +59,7 @@ the script to that.
 | `ui-skel`, `ui-spin`, `ui-empty` | Something is always drawn while a thing loads; an empty place says so. |
 | `ui-log` | A log: the last lines, the rest a press away, Copy all, Save. `uiLog(el, lines, opts)` |
 | `ui-modal` | One dialog, and the uses made from it: `uiModal()`, `uiConfirm()`, `uiLogModal()`, `uiImageModal()` |
-| `ui-split`, `ui-scroll` (`.fit`), `ui-well`, `ui-row` (`.folds`) | A list beside its detail; a thing that scrolls by itself; a list in a frame; a one-line row that opens the `ui-row-body` under it. |
+| `ui-split`, `ui-scroll` (`.fit`), `ui-well`, `ui-row` (`.folds`) | A list beside its detail; a thing that scrolls by itself; a list in a frame (an empty state in it stands clear of its edges); a row, which may be a `<button>`, with an `.under` line beneath when it has one, and which with `.folds` opens the `ui-row-body` under it. |
 | `ui-table` | The table. Coverings on a row: `edge`, `wash`, `sel`, `dim`. A row is one line; what it holds opens under it as `tr.kid` rows. |
 | `ui-field` (`.slide`) | A label, its control, its number or unit, the hint under. A slider always has a number that can be typed. |
 | `ui-frame`, `ui-pick` | A frame holds a section; a pick is a card you choose, sunk in it. |

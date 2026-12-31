@@ -186,6 +186,13 @@ def test_the_specimen_renders_and_uses_every_piece():
     assert not missing, f"the specimen shows no {missing}"
     for call in ("uiLog(", "uiModal(", "uiConfirm(", "uiLogModal(", "uiImageModal("):
         assert call in html
+    # and its script is one script with the shell's: a name declared twice anywhere in it stops the page
+    node = shutil.which("node")
+    if node:
+        script = re.search(r"<script>(.*)</script>", html, re.S).group(1)
+        done = subprocess.run([node, "-e", "new Function(require('fs').readFileSync(0, 'utf8'))"], input=script,
+                              capture_output=True, text=True, encoding="utf-8", timeout=60)
+        assert done.returncode == 0, done.stderr[-400:]
 
 
 def test_the_stylesheet_ships():

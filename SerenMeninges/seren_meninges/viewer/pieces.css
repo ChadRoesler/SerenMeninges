@@ -29,7 +29,9 @@
      ui-modal     one dialog, and token / log / image / confirm made from it.   (uiModal(), uiConfirm()...)
      ui-split     a list beside its detail.               ui-scroll  a thing that scrolls by itself (.fit: to the window).
      ui-well      a list in a frame: a head that counts, rows, Show more pinned under them.
-     ui-row       a one-line row; with .folds it opens the ui-row-body under it.
+     ui-row       a row: .title or .name, .say, .when, .right on its one line, and an .under line beneath
+                  when it has one (.under.quiet shows only on the row that is chosen, open or live).
+                  With .folds it opens the ui-row-body under it. A <button> may be one.
      ui-table     the table. Coverings on a row: edge, wash, sel, dim. A row is one line; what
                   it holds opens under it as rows of the same table (tr.kid), never a table in a cell.
      ui-field     a label, its control, its number or unit, and the hint under. .slide is a slider
@@ -167,14 +169,30 @@
 .ui-well > header .n { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--faint); }
 .ui-well > .rows { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .ui-well > footer { padding: 6px; border-top: 1px solid var(--border); }
+.ui-well > footer:empty { display: none; }             /* nothing more to show: no bar for it */
 .ui-well > footer .btn { width: 100%; }
+/* An empty state keeps its own dashed frame and stands clear of the well's (30 Dec 2026, Chad: it
+   "should not but up against the edges of its container"). In a frame the frame's padding does it. */
+.ui-well .ui-empty { margin: 10px; padding: 18px 14px; }
 
-.ui-row { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+/* The row. One line - and, when the row has more to say, an .under line beneath it (what a training
+   learned from, its bar). It is a row and not a card whatever it holds. Everything a <button> brings
+   is undone here, so a list a keyboard can walk is written as buttons. */
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 2px 10px; min-height: 36px; padding: 0 12px;
+          width: 100%; text-align: left; font: inherit; color: var(--text); background: transparent;
+          border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.ui-row.ui-row:hover { border-color: var(--border); }   /* said twice on purpose: a plain button's hover would light the line */
+.ui-row:has(> .under:not(.quiet)), .ui-row.sel:has(> .under), .ui-row.is-open:has(> .under), .ui-row.live:has(> .under) { padding-top: 7px; padding-bottom: 7px; }
 .ui-row.folds, .ui-row.picks { cursor: pointer; }
 .ui-row.folds:hover, .ui-row.picks:hover { background: var(--surface); }
 .ui-row .name { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.ui-row .title { flex: 1 1 0; min-width: 0; font-size: 13.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row.sel .title { font-weight: 600; }
 .ui-row .say { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row .when { flex: 0 0 auto; font-size: 11px; color: var(--faint); white-space: nowrap; }
 .ui-row .right { display: flex; gap: 6px; margin-left: auto; flex: 0 0 auto; }
+.ui-row .under { flex: 0 0 100%; min-width: 0; font-size: 12px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row:not(.sel):not(.is-open):not(.live) > .under.quiet { display: none; }
 .ui-row.sel, .ui-row.is-open { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
 .ui-row.is-open > .seren-chev { transform: rotate(45deg); color: var(--accent); }
 .ui-row-body { padding: 12px 14px 14px 34px; font-size: 13px; background: var(--surface);
